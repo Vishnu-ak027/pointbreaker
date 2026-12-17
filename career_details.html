@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ career.title }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('recommendations') }}" class="small">&larr; Back to recommendations</a>
+<div class="card mt-2"><div class="card-body p-4">
+  <div class="d-flex justify-content-between flex-wrap">
+    <div><h2 class="mb-0">{{ career.title }}</h2><span class="badge bg-secondary">{{ career.category }}</span></div>
+    {% if rec %}<div class="text-end"><div class="score-badge">{{ rec.score|round(1) }}%</div><small class="text-muted">your suitability score</small></div>{% endif %}
+  </div>
+  <p class="mt-3">{{ career.description }}</p>
+  <h5>Required education</h5><p>{{ career.required_education }}</p>
+  {% if career.notes %}<div class="alert alert-warning">{{ career.notes }}</div>{% endif %}
+  <h5>Required skills</h5>
+  <p>{% for s in career.skills.split(',') %}
+    <span class="skill-chip {% if rec and s in rec.matching.split(',') %}chip-ok{% elif rec %}chip-miss{% else %}bg-light border{% endif %}">{{ s }}</span>{% endfor %}</p>
+  <h5>Preferred interests</h5><p>{{ career.interests.replace(',', ', ') }}</p>
+  <h5>Suggested learning topics</h5>
+  <ul>{% for t in career.learning_topics.split(',') %}<li>{{ t|trim }}</li>{% endfor %}</ul>
+  <h5>Career development</h5><p class="mb-0">{{ career.development }}</p>
+</div></div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Skill Gap Analysis{% endblock %}
+{% block content %}
+<h2 class="mb-3">Skill gap analysis &amp; learning guidance</h2>
+{% if not recs %}
+  <div class="alert alert-info">Complete the <a href="{{ url_for('assessment') }}">assessment</a> to see your skill gaps.</div>
+{% else %}
+  <div class="row g-3">
+  {% for r in recs %}
+    <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+      <div class="d-flex justify-content-between"><h5>{{ r.career.title }}</h5><span class="score-badge">{{ r.score|round(0)|int }}%</span></div>
+      <p class="mb-1"><strong>You already have:</strong><br>
+        {% for s in r.matching.split(',') if s %}<span class="skill-chip chip-ok">{{ s }}</span>{% else %}<span class="text-muted">none yet</span>{% endfor %}</p>
+      <p class="mb-2"><strong>You may need to develop:</strong><br>
+        {% for s in r.missing.split(',') if s %}<span class="skill-chip chip-miss">{{ s }}</span>{% else %}<span class="text-success">nothing, great match!</span>{% endfor %}</p>
+      <strong>Suggested learning topics</strong>
+      <ul class="mb-2">{% for t in r.career.learning_topics.split(',') %}<li>{{ t|trim }}</li>{% endfor %}</ul>
+      {% if r.career.notes %}<div class="alert alert-warning py-2 small mb-0">{{ r.career.notes }}</div>{% endif %}
+    </div></div></div>
+  {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

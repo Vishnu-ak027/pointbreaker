@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero rounded-4 p-5 mb-5 text-white text-center">
+  <h1 class="display-5 fw-bold">Find the career that fits you</h1>
+  <p class="lead mx-auto" style="max-width:700px">Tell us about your education, skills and interests. Get your top 5 career matches, see your skill gaps and receive learning guidance.</p>
+  {% if g.user %}
+  <a href="{{ url_for('assessment') }}" class="btn btn-warning btn-lg mt-2">Take / Retake Assessment</a>
+  {% else %}
+  <a href="{{ url_for('register') }}" class="btn btn-warning btn-lg mt-2">Get Started</a>
+  <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg mt-2 ms-2">Login</a>
+  {% endif %}
+</section>
+
+<section class="row g-4 mb-5">
+  <div class="col-md-4"><div class="card feature-card h-100 p-3"><div class="card-body">
+    <i class="bi bi-ui-checks-grid fs-1 text-brand"></i><h5 class="mt-2">1. Take the assessment</h5>
+    <p class="text-muted mb-0">Choose your education, skills, interests and preferred fields.</p></div></div></div>
+  <div class="col-md-4"><div class="card feature-card h-100 p-3"><div class="card-body">
+    <i class="bi bi-bar-chart-line fs-1 text-brand"></i><h5 class="mt-2">2. Get scored matches</h5>
+    <p class="text-muted mb-0">Each career gets a suitability score out of 100 with a clear explanation.</p></div></div></div>
+  <div class="col-md-4"><div class="card feature-card h-100 p-3"><div class="card-body">
+    <i class="bi bi-mortarboard fs-1 text-brand"></i><h5 class="mt-2">3. Close your skill gaps</h5>
+    <p class="text-muted mb-0">See what you already have, what is missing and what to learn next.</p></div></div></div>
+</section>
+
+<section class="card p-4 mb-4"><div class="card-body">
+  <h4>About the system</h4>
+  <p class="mb-2">The system currently covers <strong>{{ career_count }}</strong> careers stored in an SQLite database. Recommendations are produced by a <strong>rule-based scoring algorithm</strong> written in Python:</p>
+  <ul class="mb-2">
+    <li>55 points &ndash; how many required skills you already have</li>
+    <li>20 points &ndash; match between your interests and the career</li>
+    <li>10 points &ndash; career belongs to your preferred field</li>
+    <li>15 points &ndash; education level and specialization</li>
+  </ul>
+  <p class="text-muted mb-0">No external AI service or API key is used. Results are guidance only; regulated professions (such as medicine and teaching) require recognised degrees and licences, not short courses alone.</p>
+</div></section>
+{% endblock %}

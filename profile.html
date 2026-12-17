@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-lg-8">
+<div class="card"><div class="card-body p-4">
+  <h3 class="mb-3">My profile</h3>
+  <form method="post" class="needs-validation" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Full name</label>
+        <input name="full_name" class="form-control" value="{{ profile.full_name }}" required maxlength="100"></div>
+      <div class="col-md-6"><label class="form-label">Education</label>
+        <input name="education" class="form-control" value="{{ profile.education }}" maxlength="100" placeholder="e.g. BCA, B.Sc, MCA"></div>
+      <div class="col-md-6"><label class="form-label">Specialization</label>
+        <input name="specialization" class="form-control" value="{{ profile.specialization }}" maxlength="100" placeholder="e.g. Computer Applications"></div>
+      <div class="col-md-6"><label class="form-label">Preferred career fields</label>
+        <input name="preferred_fields" class="form-control" value="{{ profile.preferred_fields }}" maxlength="300" placeholder="e.g. Technology, Finance"></div>
+      <div class="col-12"><label class="form-label">Skills (comma separated)</label>
+        <textarea name="skills" class="form-control" rows="2" maxlength="500">{{ profile.skills }}</textarea></div>
+      <div class="col-12"><label class="form-label">Interests (comma separated)</label>
+        <textarea name="interests" class="form-control" rows="2" maxlength="500">{{ profile.interests }}</textarea></div>
+      <div class="col-12"><label class="form-label">Strengths</label>
+        <textarea name="strengths" class="form-control" rows="2" maxlength="500">{{ profile.strengths }}</textarea></div>
+      <div class="col-12"><label class="form-label">Experience</label>
+        <textarea name="experience" class="form-control" rows="3" maxlength="1000">{{ profile.experience }}</textarea></div>
+    </div>
+    <button class="btn btn-brand mt-3">Save profile</button>
+  </form>
+</div></div></div></div>
+{% endblock %}

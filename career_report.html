@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Career Report{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 no-print">
+  <h2 class="mb-0">Career report</h2>
+  <button class="btn btn-brand" onclick="window.print()"><i class="bi bi-printer"></i> Print / Save as PDF</button>
+</div>
+{% if not recs %}
+  <div class="alert alert-info">Complete the <a href="{{ url_for('assessment') }}">assessment</a> first to generate your report.</div>
+{% else %}
+<div class="card mb-3"><div class="card-body">
+  <h3>AI Career Guidance Report</h3>
+  <p class="mb-1"><strong>Name:</strong> {{ profile.full_name or g.user.username }}</p>
+  <p class="mb-1"><strong>Education:</strong> {{ EDU_LEVELS[assessment.education_level] }} &ndash; {{ assessment.specialization }}</p>
+  <p class="mb-1"><strong>Assessment date:</strong> {{ assessment.created_at.strftime('%d %b %Y') }}</p>
+  <p class="mb-0 text-muted small">Method: rule-based scoring (skills 55, interests 20, preferred field 10, education 15). Not a machine-learning prediction; use as guidance only.</p>
+</div></div>
+{% for r in recs %}
+<div class="card mb-3"><div class="card-body">
+  <div class="d-flex justify-content-between"><h5>#{{ r.rank }} {{ r.career.title }}</h5><span class="score-badge">{{ r.score|round(1) }}%</span></div>
+  <p class="mb-1"><strong>Matching skills:</strong> {{ r.matching.replace(',', ', ') or 'none yet' }}</p>
+  <p class="mb-1"><strong>Missing skills:</strong> {{ r.missing.replace(',', ', ') or 'none' }}</p>
+  <p class="mb-1"><strong>Learning recommendations:</strong> {{ r.career.learning_topics }}</p>
+  {% if r.career.notes %}<p class="mb-0 small"><em>{{ r.career.notes }}</em></p>{% endif %}
+</div></div>
+{% endfor %}
+{% endif %}
+{% endblock %}

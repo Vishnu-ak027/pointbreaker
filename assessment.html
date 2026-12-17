@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Career Assessment{% endblock %}
+{% block content %}
+{% set p = prev or {} %}
+<h2 class="mb-1">Career assessment</h2>
+<p class="text-muted">Answer honestly. Your answers are saved and used to calculate your matches.</p>
+<form method="post" class="needs-validation" novalidate>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+  <div class="card mb-3"><div class="card-body">
+    <h5>1. Education</h5>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Highest education level</label>
+        <select name="education_level" class="form-select" required>
+          <option value="">Select...</option>
+          {% for k, v in EDU_LEVELS.items() %}<option value="{{ k }}" {% if p.level == k %}selected{% endif %}>{{ v }}</option>{% endfor %}
+        </select></div>
+      <div class="col-md-6"><label class="form-label">Specialization / main subject</label>
+        <input name="specialization" class="form-control" required maxlength="100"
+               value="{{ p.spec or profile.specialization or '' }}" placeholder="e.g. Computer Applications, Commerce, Biology"></div>
+    </div>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h5>2. Technical / subject skills <small class="text-muted">(select what you know)</small></h5>
+    <div class="check-grid">
+      {% for s in TECH %}<div class="form-check"><input class="form-check-input" type="checkbox" name="tech_skills" value="{{ s }}" id="t_{{ loop.index }}" {% if s in p.tech|default([]) %}checked{% endif %}>
+        <label class="form-check-label" for="t_{{ loop.index }}">{{ s|title }}</label></div>{% endfor %}
+    </div>
+    <label class="form-label mt-3">Other skills (comma separated, optional)</label>
+    <input name="other_skills" class="form-control" maxlength="300" value="{{ p.other or '' }}">
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h5>3. Soft skills &amp; strengths</h5>
+    <div class="check-grid">
+      {% for s in SOFT %}<div class="form-check"><input class="form-check-input" type="checkbox" name="soft_skills" value="{{ s }}" id="s_{{ loop.index }}" {% if s in p.soft|default([]) %}checked{% endif %}>
+        <label class="form-check-label" for="s_{{ loop.index }}">{{ s|title }}</label></div>{% endfor %}
+    </div>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h5>4. Interests</h5>
+    <div class="check-grid">
+      {% for s in INTERESTS %}<div class="form-check"><input class="form-check-input" type="checkbox" name="interests" value="{{ s }}" id="i_{{ loop.index }}" {% if s in p.interests|default([]) %}checked{% endif %}>
+        <label class="form-check-label" for="i_{{ loop.index }}">{{ s|title }}</label></div>{% endfor %}
+    </div>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body">
+    <h5>5. Preferred career fields <small class="text-muted">(optional)</small></h5>
+    <div class="check-grid">
+      {% for s in FIELDS %}<div class="form-check"><input class="form-check-input" type="checkbox" name="fields" value="{{ s }}" id="f_{{ loop.index }}" {% if s in p.fields|default([]) %}checked{% endif %}>
+        <label class="form-check-label" for="f_{{ loop.index }}">{{ s }}</label></div>{% endfor %}
+    </div>
+  </div></div>
+
+  <button class="btn btn-brand btn-lg">Get my recommendations</button>
+</form>
+{% endblock %}

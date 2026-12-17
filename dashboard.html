@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2 class="mb-4">Welcome, {{ profile.full_name or g.user.username }}</h2>
+<div class="row g-4 mb-4">
+  <div class="col-lg-4"><div class="card h-100"><div class="card-body">
+    <h5><i class="bi bi-person-circle text-brand"></i> Profile</h5>
+    <p class="mb-1"><strong>Education:</strong> {{ profile.education or 'Not set' }}</p>
+    <p class="mb-1"><strong>Specialization:</strong> {{ profile.specialization or 'Not set' }}</p>
+    <p class="mb-3"><strong>Skills:</strong> {{ profile.skills or 'Not set' }}</p>
+    <a href="{{ url_for('profile') }}" class="btn btn-outline-primary btn-sm">Edit profile</a>
+  </div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-body">
+    <h5><i class="bi bi-ui-checks text-brand"></i> Assessment status</h5>
+    {% if assessment %}
+      <p class="text-success mb-1"><i class="bi bi-check-circle-fill"></i> Completed</p>
+      <p class="text-muted small">Last taken: {{ assessment.created_at.strftime('%d %b %Y, %H:%M') }} (UTC)</p>
+      <a href="{{ url_for('assessment') }}" class="btn btn-outline-primary btn-sm">Retake</a>
+    {% else %}
+      <p class="text-warning mb-3"><i class="bi bi-exclamation-circle"></i> Not completed yet</p>
+      <a href="{{ url_for('assessment') }}" class="btn btn-brand btn-sm">Start assessment</a>
+    {% endif %}
+  </div></div></div>
+  <div class="col-lg-4"><div class="card h-100"><div class="card-body">
+    <h5><i class="bi bi-lightning-charge text-brand"></i> Quick links</h5>
+    <div class="d-grid gap-2">
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('recommendations') }}">Recommendations</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('skill_gap') }}">Skill gap analysis</a>
+      <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('career_report') }}">Printable report</a>
+    </div>
+  </div></div></div>
+</div>
+
+{% if recs %}
+<h4 class="mb-3">Your top careers</h4>
+<div class="row g-3 mb-4">
+  {% for r in recs %}
+  <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body">
+    <div class="d-flex justify-content-between"><h6 class="mb-1">#{{ r.rank }} {{ r.career.title }}</h6><span class="score-badge">{{ r.score|round(0)|int }}%</span></div>
+    <div class="progress mb-2" style="height:8px"><div class="progress-bar" style="width: {{ r.score }}%"></div></div>
+    <a href="{{ url_for('career_details', career_id=r.career.id) }}" class="small">View details</a>
+  </div></div></div>
+  {% endfor %}
+</div>
+<div class="card"><div class="card-body">
+  <h5>Learning suggestions for {{ recs[0].career.title }}</h5>
+  <ul class="mb-0">{% for t in recs[0].career.learning_topics.split(',') %}<li>{{ t|trim }}</li>{% endfor %}</ul>
+</div></div>
+{% endif %}
+{% endblock %}
